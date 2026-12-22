@@ -33,6 +33,7 @@ The help center is a single **Documentation** tab. Its page order lives in `docs
 | `staff/overview` | "Teaching & Non-teaching" — what teaching staff (class teachers, subject teachers, HODs) and non-teaching staff (bursars, registrars, librarians, HR) can do in the system. |
 | `guardians/overview` | "Parents & Guardians" — the guardian portal experience. |
 | `settings/overview` | School-level configuration. |
+| `ai-agents` | Connecting an AI agent (Claude, ChatGPT, Grok) to Elimu Bora ERP's MCP server, and what it can do. The path `/mcp` is taken by Mintlify's own MCP server. |
 
 There is no separate reports section — reports and analytics are documented inside the module that owns them.
 

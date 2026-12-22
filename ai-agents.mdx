@@ -1,0 +1,257 @@
+---
+title: "Use Elimu Bora with your AI agent"
+sidebarTitle: "AI agents"
+description: "Connect Claude, ChatGPT or Grok to Elimu Bora ERP and make your school's timetables from a chat."
+icon: "bot"
+keywords: ["MCP", "MCP server", "connector", "Claude", "ChatGPT", "Grok", "timetable generator"]
+---
+
+An AI agent is a chat app such as Claude, ChatGPT or Grok. When you connect one to Elimu Bora ERP, you can describe your school in a chat and get a finished timetable back, with a link to open and change it. You do not need an Elimu Bora account, and it is free.
+
+<Note>
+  The connection does not reach your school's panel. Your agent cannot see or change your students, staff, fees or any other school record. To build timetables inside the panel, see [Timetable & Lessons](/modules/timetable).
+</Note>
+
+## What you can do
+
+<CardGroup cols={2}>
+  <Card title="Start from the Ministry's defaults" icon="book-open" href="#make-a-timetable">
+    Get the Ministry of Education's usual school day, subjects and lessons a week for your level.
+  </Card>
+
+  <Card title="Check that lessons fit" icon="list-checks" href="#check-that-your-lessons-fit">
+    Find out whether a class or teacher has more lessons than the week has room for.
+  </Card>
+
+  <Card title="Make and change a timetable" icon="calendar-days" href="#make-a-timetable">
+    Get a timetable for every class, with no class or teacher in two places at once.
+  </Card>
+
+  <Card title="Email it as PDFs" icon="mail" href="#get-the-pdfs-by-email">
+    Receive a zip with the whole school's timetable, one for each grade and one for each teacher.
+  </Card>
+</CardGroup>
+
+## Connect your AI agent
+
+You connect once. Every agent asks for the same address:
+
+```text
+https://elimuboraerp.com/mcp
+```
+
+<Tabs>
+  <Tab title="Claude">
+    Custom connectors work on every Claude plan. The Free plan allows one.
+
+    <Steps>
+      <Step title="Open Connectors">
+        On the web, go to [claude.ai/customize/connectors](https://claude.ai/customize/connectors). Click **Add**, then **Add custom connector**.
+      </Step>
+      <Step title="Paste the address">
+        Paste `https://elimuboraerp.com/mcp` and click **Continue**. Name it **Elimu Bora ERP**.
+      </Step>
+      <Step title="Choose No sign-in">
+        Choose **No sign-in**, then click **Add**.
+      </Step>
+      <Step title="Turn it on in a chat">
+        Start a new chat, click the **+** button, open **Connectors** and switch on **Elimu Bora ERP**.
+      </Step>
+    </Steps>
+
+    <Note>
+      On a Team or Enterprise plan, an owner adds the connector first, under **Organization settings**, then **Connectors**. After that, each person finds it at [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
+    </Note>
+  </Tab>
+
+  <Tab title="ChatGPT">
+    ChatGPT needs a Business, Enterprise or Edu plan, and it works on the web only. A workspace admin or owner adds the connection, or a member they have given permission to.
+
+    <Steps>
+      <Step title="Open Plugins">
+        Go to [chatgpt.com/plugins](https://chatgpt.com/plugins). Click the plus button, then **Add custom MCP server**.
+      </Step>
+      <Step title="Paste the address">
+        Name it **Elimu Bora ERP** and paste `https://elimuboraerp.com/mcp` under **Connection**. Elimu Bora does not need a sign-in, so do not set one up.
+      </Step>
+      <Step title="Create the plugin">
+        Read the warning, select **I understand and want to continue**, then select **Create as a plugin**.
+      </Step>
+      <Step title="Use it in a chat">
+        Start a new chat, type **@** and choose **Elimu Bora ERP**.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="Grok">
+    <Steps>
+      <Step title="Open Connectors">
+        Go to [grok.com/connectors](https://grok.com/connectors). Click **New Connector**, then **Custom**.
+      </Step>
+      <Step title="Paste the address">
+        Name it **Elimu Bora ERP**, paste `https://elimuboraerp.com/mcp` and add it. Elimu Bora does not need a sign-in.
+      </Step>
+      <Step title="Use it in a chat">
+        Start a new chat and ask for what you need.
+      </Step>
+    </Steps>
+
+    <Note>
+      On a Business or Enterprise plan, a team admin adds the connector first, at [console.x.ai](https://console.x.ai) under **Grok Business**, then **Connectors**.
+    </Note>
+  </Tab>
+</Tabs>
+
+Your agent may ask for your permission before it uses Elimu Bora ERP. Check what it is about to send, then allow it.
+
+## Make a timetable
+
+One timetable covers one school level and every grade in it.
+
+| Level | Grades |
+|---|---|
+| Pre-primary | PP1 and PP2 |
+| Lower Primary | Grades 1 to 3 |
+| Upper Primary | Grades 4 to 6 |
+| Junior School | Grades 7 to 9 |
+
+Senior School is not available yet. If your school has more than one level, make a timetable for each.
+
+<Steps>
+  <Step title="Have your school's details ready">
+    - **School name** and **level**.
+    - **Bell times:** when the first lesson starts, how long a lesson is, how many lessons are in a day, and when each break starts and how long it lasts.
+    - **Streams** in each grade, such as Grade 7 East and Grade 7 West. A grade with no streams counts as one class.
+    - **Subjects** and their lessons a week, if yours differ from the Ministry's.
+    - **Teachers:** who teaches which subject to which classes, and when they cannot teach. You can leave teachers out and add them later.
+  </Step>
+  <Step title="Ask for the timetable">
+    Describe your school in your own words. Your agent asks for anything that is missing.
+
+    ```text wrap
+    Use Elimu Bora ERP to make a Junior School timetable for Greenwood Academy. Every grade has two streams, East and West. Start from the Ministry's school day and lessons a week. Mr. Otieno teaches Mathematics to all six classes and is not available on Fridays after 13:00. Mrs. Achieng teaches Kiswahili to all six classes and is not available on Mondays. Ask me about the other teachers.
+    ```
+  </Step>
+  <Step title="Check the answer">
+    Your agent shows the timetable and how many lessons have a place, for example "Placed 240 of 240 lessons". If some lessons have no place, it names them and says why.
+  </Step>
+  <Step title="Keep the link">
+    Your agent gives you a link to the saved timetable. Keep it. It is the only way back to this timetable.
+  </Step>
+</Steps>
+
+<Warning>
+  Anyone who has the link can open and change the timetable. Share it only with people you trust to do that.
+</Warning>
+
+## Check that your lessons fit
+
+You can check a plan before you make a timetable. Nothing is saved.
+
+```text wrap
+Use Elimu Bora ERP to check a plan. We are a Junior School with three streams in each grade, on the Ministry's school day. Can Mr. Otieno teach Mathematics to all nine classes?
+```
+
+In this example the answer is no. Mr. Otieno would have 45 lessons, and the week has room for 40.
+
+## Open or change your timetable
+
+You can change a timetable in the same chat or on the website.
+
+<Tabs>
+  <Tab title="In the chat">
+    Say what should change. The link stays the same.
+
+    ```text wrap
+    Mrs. Achieng is now also unavailable on Fridays after 13:00. Update the timetable.
+    ```
+
+    To carry on in a new chat, paste the link and give your school's details again. Your agent cannot read them back from the link.
+  </Tab>
+
+  <Tab title="On the website">
+    Open the link. You can look at each class, each teacher or the whole school. On a computer, you can also drag a lesson to another time. To change bell times, subjects, streams or teachers, click **Change my inputs**, then generate the timetable again.
+
+    Changes you make on the website are saved to the link when you click **Email me the zip** and send it. Until then they stay in your browser, and your agent and anyone else with the link still get the earlier version.
+  </Tab>
+</Tabs>
+
+This is a timetable opened from its link:
+
+<Frame>
+  <img src="/images/ai-agents/timetable-from-link.png" alt="Grade 7 East's weekly timetable for Greenwood Academy, with the Email me the zip and Change my inputs buttons and the list of PDFs in the zip beside it" />
+</Frame>
+
+## Get the PDFs by email
+
+When you are happy with the timetable, ask for it:
+
+```text wrap
+Email me the timetable.
+```
+
+Your agent asks you three things before it sends anything:
+
+1. Your email address.
+2. Whether you agree to the [Terms](https://elimuboraerp.com/terms) and [Privacy Policy](https://elimuboraerp.com/privacy).
+3. Whether you want occasional emails about Elimu Bora ERP. You can say no and still get your timetable.
+
+The email arrives within a few minutes. It has a zip of PDFs, with the whole school's timetable, one for each grade and one for each teacher, and the link to change it.
+
+You can also open the link and click **Email me the zip**.
+
+## Limits
+
+| What | Limit |
+|---|---|
+| Classes in a timetable | 60 |
+| Teachers in a timetable | 150 |
+| Subjects in a timetable | 30 |
+| Lessons in a day | 12 |
+| Emails to one address | 3 a day |
+
+There is also a limit on how much all AI agents together can make and send in a day. If it is reached, use the [timetable generator](https://elimuboraerp.com/tools/timetable-generator) on our website.
+
+## Fix a problem
+
+<AccordionGroup>
+  <Accordion title="My agent does not use Elimu Bora ERP">
+    Check that the connector is switched on in that chat, then name it in your message, for example "Use Elimu Bora ERP to make a timetable". If it still does not work, remove the connector, add it again and start a new chat.
+  </Accordion>
+
+  <Accordion title="I cannot add the connector">
+    Check that the address is exactly `https://elimuboraerp.com/mcp`. On a work or school plan, an owner or admin may need to add it for you. In ChatGPT, you need a Business, Enterprise or Edu plan.
+  </Accordion>
+
+  <Accordion title="It says a class or teacher has too many lessons">
+    The week does not have enough room. Reduce the lessons a week, add lessons to the day, share the classes with another teacher, or allow more times for that teacher.
+  </Accordion>
+
+  <Accordion title="Some lessons have no place">
+    Open the link on a computer and drag each one onto a free time, or click **Change my inputs** and generate the timetable again. Teachers with many lessons and few free times are the usual cause.
+  </Accordion>
+
+  <Accordion title="It could not read when a teacher is unavailable">
+    Give a weekday, or a weekday with a time before or after, such as "Mon" or "Fri after 13:00".
+  </Accordion>
+
+  <Accordion title="It says names cannot contain web addresses or phone numbers">
+    Remove the phone number or web address from the name of the school, stream, subject, break or teacher.
+  </Accordion>
+
+  <Accordion title="The link has expired or does not exist">
+    Check that you copied the whole link. A link stops working 12 months after the timetable was last changed. After that, make a new one.
+  </Accordion>
+
+  <Accordion title="The email has not arrived">
+    Wait a few minutes, then check your spam folder. Make sure you gave the right address, then ask your agent to send it again.
+  </Accordion>
+
+  <Accordion title="It says it is busy or has reached its limit">
+    If it is building other timetables, try again in a minute. If it has reached the day's limit, try again tomorrow or use the [timetable generator](https://elimuboraerp.com/tools/timetable-generator) on our website.
+  </Accordion>
+</AccordionGroup>
+
+## Get help
+
+Email [support@elimuboraerp.com](mailto:support@elimuboraerp.com). Say which AI agent you use, what you asked for and what it answered.
